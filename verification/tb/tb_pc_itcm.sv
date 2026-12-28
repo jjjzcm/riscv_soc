@@ -10,6 +10,8 @@ module tb_pc_itcm;
     logic [31:0] probe_addr, probe_data;
     logic probe_valid;
 
+    tb_base #(.TEST_NAME("CPU-001")) base (.clk_o(clk));
+
     pc u_pc (
         .clk_i(clk), .rst_ni(rst_n), .pc_o(pc_value), .instr_addr_o(instr_addr),
         .instr_rdata_i(instr_data), .instr_valid_o(pc_valid)
@@ -21,19 +23,14 @@ module tb_pc_itcm;
         .addr_i(probe_addr), .rdata_o(probe_data), .valid_o(probe_valid)
     );
 
-    initial begin
-        clk = 0;
-        forever #5ns clk = ~clk;
-    end
-
     task automatic check_fetch(input logic [31:0] expected_pc, expected_data,
                                input logic expected_valid);
         if (pc_value !== expected_pc || instr_addr !== expected_pc ||
             pc_value[1:0] !== 2'b00 || pc_valid !== expected_valid ||
             mem_valid !== expected_valid || instr_data !== expected_data)
-            $fatal(1, "FAIL fetch t=%0t pc=%h addr=%h valid=%b/%b data=%h expected=%h/%b/%h",
-                   $time, pc_value, instr_addr, pc_valid, mem_valid, instr_data,
-                   expected_pc, expected_valid, expected_data);
+            base.fail($sformatf("fetch t=%0t pc=%h addr=%h valid=%b/%b data=%h expected=%h/%b/%h",
+                                $time, pc_value, instr_addr, pc_valid, mem_valid, instr_data,
+                                expected_pc, expected_valid, expected_data));
     endtask
 
     task automatic check_read(input logic [31:0] addr, expected_data,
@@ -41,14 +38,9 @@ module tb_pc_itcm;
         probe_addr = addr;
         #1ps; // Settle combinational logic without a clock edge.
         if (probe_valid !== expected_valid || probe_data !== expected_data)
-            $fatal(1, "FAIL addr=%h valid=%b data=%h expected=%b/%h",
-                   addr, probe_valid, probe_data, expected_valid, expected_data);
+            base.fail($sformatf("addr=%h valid=%b data=%h expected=%b/%h",
+                                addr, probe_valid, probe_data, expected_valid, expected_data));
     endtask
-
-    initial begin
-        #20us;
-        $fatal(1, "FAIL CPU-001 timeout");
-    end
 
     initial begin
         $readmemh("verification/testcase/CPU-001_pc_itcm.hex", u_itcm.mem, 0, 2);
@@ -66,11 +58,11 @@ module tb_pc_itcm;
         check_read(0, 32'h0050_0093, 1);
         $display("PASS: combinational ITCM, misalignment, range and recovery (3 words)");
 
-        @(posedge clk); #1ps;
+        base.wait_cycles(1); #1ps;
         check_fetch(0, 32'h0050_0093, 1);
         @(negedge clk);
         u_itcm.mem[0] = 32'hffff_ffff;
-        @(posedge clk); #1ps;
+        base.wait_cycles(1); #1ps;
         check_fetch(0, 32'hffff_ffff, 1);
         @(negedge clk);
         u_itcm.mem[0] = 32'h0050_0093;
@@ -78,25 +70,25 @@ module tb_pc_itcm;
         #1ps;
         check_fetch(0, 32'h0050_0093, 1);
         // Sample just before the PC update (active region) and after the NBA.
-        @(posedge clk);
+        base.wait_cycles(1);
         check_fetch(0, 32'h0050_0093, 1);
         #1ps;
         check_fetch(4, 32'h0030_8113, 1);
-        @(posedge clk);
+        base.wait_cycles(1);
         check_fetch(4, 32'h0030_8113, 1);
         #1ps;
         check_fetch(8, NOP, 1);
         $display("PASS: reset hold and first fetches at 0, 4, 8");
 
         for (int i = 3; i < 1024; i++) begin
-            @(posedge clk);
+            base.wait_cycles(1);
             if (i == 3) check_fetch(8, NOP, 1);
             #1ps;
             check_fetch(4*i, 32'ha500_0000 + i, 1);
         end
-        @(posedge clk); #1ps;
+        base.wait_cycles(1); #1ps;
         check_fetch(32'h1000, NOP, 0);
-        @(posedge clk); #1ps;
+        base.wait_cycles(1); #1ps;
         check_fetch(32'h1004, NOP, 0);
         $display("PASS: 1024 sequential words through 0xffc, invalid 0x1000 and 0x1004");
 
@@ -104,7 +96,7 @@ module tb_pc_itcm;
         rst_n = 0;
         #1ps;
         check_fetch(32'h1004, NOP, 0);
-        @(posedge clk); #1ps;
+        base.wait_cycles(1); #1ps;
         check_fetch(0, 32'h0050_0093, 1);
         $display("PASS: synchronous reset from nonzero PC");
 
@@ -112,13 +104,12 @@ module tb_pc_itcm;
         force u_pc.pc_o = 32'h0000_0002;
         #1ps;
         if (instr_addr !== 32'h2 || pc_valid !== 0 || mem_valid !== 0 || instr_data !== NOP)
-            $fatal(1, "FAIL misaligned fetch addr=%h valid=%b/%b data=%h",
-                   instr_addr, pc_valid, mem_valid, instr_data);
+            base.fail($sformatf("misaligned fetch addr=%h valid=%b/%b data=%h expected=%h/0/0/%h",
+                                instr_addr, pc_valid, mem_valid, instr_data, 32'h2, NOP));
         release u_pc.pc_o;
-        @(posedge clk); #1ps;
+        base.wait_cycles(1); #1ps;
         check_fetch(0, 32'h0050_0093, 1);
         $display("PASS: injected PC 0x2 rejected by both modules, reset recovered");
-        $display("PASS CPU-001");
-        $finish;
+        base.pass();
     end
 endmodule

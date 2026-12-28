@@ -20,7 +20,8 @@ verilator --version
 printf '#include <coroutine>\nint main() {}\n' | "$cxx" -x c++ -std=c++20 -fsyntax-only - || blocked 'C++20 coroutines unavailable'
 
 args=(--timing --timescale 1ns/1ps -Wall --top-module tb_pc_itcm
-      rtl/core/pc.sv rtl/memory/itcm.sv verification/tb/tb_pc_itcm.sv)
+      rtl/core/pc.sv rtl/memory/itcm.sv
+      verification/tb/tb_base.sv verification/tb/tb_pc_itcm.sv)
 trap 'echo "FAIL CPU-001: $BASH_COMMAND"' ERR
 verilator --lint-only "${args[@]}"
 echo 'PASS: lint'
