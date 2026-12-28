@@ -191,6 +191,6 @@ bash verification/regression/run_cpu_001.sh
 
 - 分支　`feat/user205/pc-itcm`（基于 `origin/dev` 的 `e4a393f`）
 - 实现提交　`79cebb3ea7d78decce79f0bde19e919851b94690`，已快进集成到本地 `dev`。
-- 推送　尚未推送，等待用户确认更新 `origin/dev`。
+- 推送　2026-12-28 21:57（上海时间），已将 `79cebb3` 和 `c0a319d` 快进推送至 `origin/dev`，重新获取远端后核对分支指向 `c0a319d`。
 - 变更记录　[CHANGE_LOG.md](../CHANGE_LOG.md)，2026-12-28 21:55（上海时间）。
 - 集成复测　从暂存区导出独立副本，5 个文件与审查清单的 SHA-256 一致。脚本语法、Verilator lint 和 5 组仿真均通过，见 `build/CPU-001/git-check-flWfCT/check.log`。
