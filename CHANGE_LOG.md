@@ -2,6 +2,13 @@
 
 ## 未发布
 
+### 2026-12-29 · DV-001 公共测试平台与取指回归迁移
+
+- [DV-001](tasks/DV-001_tb_base.md) 实现提交 `7ca856f` 在 `feat/user205/tb-base` 上新增[公共 Base TB](doc/interface/20261228_tb_base.md)，统一时钟、周期等待、超时和结束报告。CPU-001 沿用原回归入口和五组检查。生产 RTL 与指令镜像保持不变。
+- 在暂存区导出的独立副本中复测，8 个输入文件与架构审查清单的 SHA-256 一致。使用 Verilator 5.049 devel 和 G++ 13.3.1，两个脚本的 `bash -n` 检查及 `-Wall` lint 均通过。用例为确定性向量。
+- `bash verification/regression/run_dv_001.sh` 返回 0。正常用例通过，超时反例在 25 ns 按预期返回 1，未打印通过标志。`bash verification/regression/run_cpu_001.sh` 返回 0，通过行与迁移前完全一致。日志见 `build/DV-001/git-check-XTqBI3/` 下的 `dv.log` 和 `cpu.log`。
+- 无非预期失败或环境阻塞。同步补充[取指设计说明](doc/architecture/20261228_pc_itcm.md)、[寄存器堆规格](doc/specification/20261228_regfile.md)、[CPU-002 任务单](tasks/CPU-002_regfile.md)和[任务模板](tasks/TASK_TEMPLATE.md)的文档要求。CPU-002 尚未实现，本次未运行寄存器堆、整核测试或综合。
+
 ### 2026-12-28 · CPU-001 顺序取指
 
 - [CPU-001](tasks/CPU-001_pc_itcm.md) 的实现提交 `79cebb3` 已从 `feat/user205/pc-itcm` 快进集成到本地 `dev`，架构审查通过（D2 / V2）。
