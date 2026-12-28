@@ -1,0 +1,12 @@
+# Local build outputs
+/build/
+
+# Local RTL simulation outputs
+/obj_dir/
+/simv
+/simv.daidir/
+/csrc/
+*.vcd
+*.fst
+*.fsdb
+*.vpd
