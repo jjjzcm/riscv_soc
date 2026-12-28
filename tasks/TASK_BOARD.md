@@ -1,22 +1,35 @@
 # RISC-V CPU 任务看板
 
-更新时间　2026-12-28 21:55（Asia/Shanghai，UTC+08:00）
+更新时间　2026-12-29 00:00（Asia/Shanghai，UTC+08:00）
 
 任务状态按 `TODO → READY → BRANCH → DOING → REVIEW → COMMIT → DONE` 推进。遇到阻塞使用 `BLOCKED`，在任务单中记录原因和解除条件。
 
 ## 当前任务
 
-| 编号 | 任务 | 状态 | 目标版本 | 优先级 | 负责人 | 功能分支 | 任务单 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| CPU-001 | PC 与 ITCM 取指和复位规则 | DONE | v0.1.0 | P0 | RTL 编写对话 | `feat/user205/pc-itcm` | [CPU-001_pc_itcm.md](CPU-001_pc_itcm.md) |
+暂无进行中的任务。
 
 ## 后续任务
 
 | 编号 | 任务 | 状态 | 目标版本 | 优先级 | 依赖 |
 | --- | --- | --- | --- | --- | --- |
-| CPU-002 | 两读一写寄存器堆 | TODO | v0.1.0 | P0 | CPU-001 |
+| CPU-002 | [两读一写寄存器堆](CPU-002_regfile.md) | TODO | v0.1.0 | P0 | CPU-001、DV-001 |
 | CPU-003 | Decoder 与 ALU 支持 ADD、SUB、ADDI | TODO | v0.1.0 | P0 | CPU-002 |
 | CPU-004 | CPU 顶层集成和短程序验收 | TODO | v0.1.0 | P0 | CPU-001、CPU-002、CPU-003 |
+
+CPU-002 的两项依赖均已集成到本地 `dev`。寄存器堆测试计划复用 DV-001 的 Base TB，等待架构管理对话将 CPU-002 转为 `READY`。
+
+## 分步文档
+
+1. [CPU-001 顺序取指、地址边界与首拍时序](../doc/architecture/20261228_pc_itcm.md)
+2. [DV-001 公共 Base TB 接入与回归](../doc/interface/20261228_tb_base.md)
+3. [CPU-002 寄存器堆接口与读写时序规格](../doc/specification/20261228_regfile.md)（待实现）
+
+## 已完成任务
+
+| 编号 | 任务 | 状态 | 目标版本 | 优先级 | 负责人 | 功能分支 | 任务单 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CPU-001 | PC 与 ITCM 取指和复位规则 | DONE | v0.1.0 | P0 | RTL 编写对话 | `feat/user205/pc-itcm` | [CPU-001_pc_itcm.md](CPU-001_pc_itcm.md) |
+| DV-001 | 公共 Base TB 与 PC/ITCM 回归迁移 | DONE | v0.1.0 | P0 | RTL 编写对话 | `feat/user205/tb-base` | [DV-001_tb_base.md](DV-001_tb_base.md) |
 
 ## 交接规则
 
@@ -31,11 +44,11 @@
 
 交给 Git 对话创建分支：
 
-> 请读取 `AGENTS.md`、`doc/20261228_project_management.md`、`tasks/TASK_BOARD.md` 和当前任务单。当前任务状态为 `READY`。请先从最新 `dev` 创建功能分支，分支名使用 `feat/user205/pc-itcm`，把分支名写回任务单和看板，并将任务状态改为 `BRANCH`。现在不要修改 RTL，不要提交，不要 push，除非我明确授权。
+> 请读取 `AGENTS.md`、`doc/20261228_project_management.md`、`tasks/TASK_BOARD.md` 和当前任务单。确认当前任务为 `READY` 后，按任务单建议从最新 `dev` 创建功能分支，把实际分支名写回任务单和看板，并将两处状态改为 `BRANCH`。不要修改 RTL、提交或推送。
 
 交给 RTL 编写对话：
 
-> 请读取 `AGENTS.md`、`doc/20261228_project_management.md`、`tasks/TASK_BOARD.md` 和 `tasks/CPU-001_pc_itcm.md`。Git 对话已经创建好任务分支。请在当前功能分支上只实现 CPU-001 范围，完成后把验证结果写回任务单并将状态改为 `REVIEW`。不要切换分支，不要提交 Git。
+> 请读取 `AGENTS.md`、`doc/20261228_project_management.md`、`tasks/TASK_BOARD.md` 和当前任务单。确认任务为 `BRANCH` 且当前分支与记录一致后，将任务单和看板改为 `DOING`，只实现任务单范围。运行回归，写回验证证据，并将两处状态改为 `REVIEW`。不要切换分支、提交或推送。
 
 交给架构管理对话：
 
