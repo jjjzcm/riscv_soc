@@ -1,18 +1,20 @@
 # RISC-V CPU 任务看板
 
-更新时间　2026-12-29 19:27（Asia/Shanghai，UTC+08:00）
+更新时间　2026-12-29 19:30（Asia/Shanghai，UTC+08:00）
 
 任务状态按 `TODO → READY → BRANCH → DOING → REVIEW → COMMIT → DONE` 推进。遇到阻塞使用 `BLOCKED`，在任务单中记录原因和解除条件。
 
 ## 当前任务
 
-| 编号 | 任务 | 状态 | 目标版本 | 优先级 | 负责人 | 功能分支 | 任务单 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| REL-001 | 版本验收记录与发布准备 | COMMIT | v0.1.0 | P0 | Git 提交对话 | `feat/user205/release-v0-1-0` | [REL-001_v0_1_0.md](REL-001_v0_1_0.md) |
+暂无进行中的任务。
 
 ## 后续任务
 
-[v0.1.0 单周期功能验收](../doc/roadmap/20261229_v0_1_0_acceptance.md)通过，已获正式发布授权。下一里程碑为 `v0.2.0` 五级流水线，保留无 NOP 的五字程序作为数据相关回归。
+下一里程碑为 `v0.2.0` 五级流水线，保留无 NOP 的五字程序作为数据相关回归。
+
+## 版本发布记录
+
+2026-12-29 19:29（上海时间）已核对远端 `main` 和带注释的 `v0.1.0` 标签，两者均指向验收提交 `1e47e3e67d7a8a489ff772b8b200cd28c24a4050`。详见[验收报告](../doc/roadmap/20261229_v0_1_0_acceptance.md)和[发布任务单](REL-001_v0_1_0.md)。
 
 ## 分步文档
 
@@ -31,6 +33,7 @@
 | CPU-002 | 两读一写寄存器堆 | DONE | v0.1.0 | P0 | RTL 编写对话 | `feat/user205/regfile` | [CPU-002_regfile.md](CPU-002_regfile.md) |
 | CPU-003 | Decoder 与 ALU 支持 ADD、SUB、ADDI | DONE | v0.1.0 | P0 | RTL 编写对话 | `feat/user205/decoder-alu` | [CPU-003_decoder_alu.md](CPU-003_decoder_alu.md) |
 | CPU-004 | CPU 顶层集成和短程序验收 | DONE | v0.1.0 | P0 | RTL 编写对话 | `feat/user205/cpu-top` | [CPU-004_cpu_top.md](CPU-004_cpu_top.md) |
+| REL-001 | 版本验收记录与正式发布 | DONE | v0.1.0 | P0 | Git 提交对话 | `feat/user205/release-v0-1-0` | [REL-001_v0_1_0.md](REL-001_v0_1_0.md) |
 
 ## 交接规则
 
