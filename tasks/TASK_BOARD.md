@@ -1,14 +1,12 @@
 # RISC-V CPU 任务看板
 
-更新时间　2026-12-29 17:03（Asia/Shanghai，UTC+08:00）
+更新时间　2026-12-29 17:20（Asia/Shanghai，UTC+08:00）
 
 任务状态按 `TODO → READY → BRANCH → DOING → REVIEW → COMMIT → DONE` 推进。遇到阻塞使用 `BLOCKED`，在任务单中记录原因和解除条件。
 
 ## 当前任务
 
-| 编号 | 任务 | 状态 | 目标版本 | 优先级 | 负责人 | 功能分支 | 任务单 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| CPU-003 | Decoder 与 ALU 支持 ADD、SUB、ADDI | COMMIT | v0.1.0 | P0 | Git 提交对话 | `feat/user205/decoder-alu` | [CPU-003_decoder_alu.md](CPU-003_decoder_alu.md) |
+暂无进行中的任务。
 
 ## 后续任务
 
@@ -30,6 +28,7 @@
 | CPU-001 | PC 与 ITCM 取指和复位规则 | DONE | v0.1.0 | P0 | RTL 编写对话 | `feat/user205/pc-itcm` | [CPU-001_pc_itcm.md](CPU-001_pc_itcm.md) |
 | DV-001 | 公共 Base TB 与 PC/ITCM 回归迁移 | DONE | v0.1.0 | P0 | RTL 编写对话 | `feat/user205/tb-base` | [DV-001_tb_base.md](DV-001_tb_base.md) |
 | CPU-002 | 两读一写寄存器堆 | DONE | v0.1.0 | P0 | RTL 编写对话 | `feat/user205/regfile` | [CPU-002_regfile.md](CPU-002_regfile.md) |
+| CPU-003 | Decoder 与 ALU 支持 ADD、SUB、ADDI | DONE | v0.1.0 | P0 | RTL 编写对话 | `feat/user205/decoder-alu` | [CPU-003_decoder_alu.md](CPU-003_decoder_alu.md) |
 
 ## 交接规则
 
