@@ -1,18 +1,18 @@
 # RISC-V CPU 任务看板
 
-更新时间　2026-12-29 17:20（Asia/Shanghai，UTC+08:00）
+更新时间　2026-12-29 19:17（Asia/Shanghai，UTC+08:00）
 
 任务状态按 `TODO → READY → BRANCH → DOING → REVIEW → COMMIT → DONE` 推进。遇到阻塞使用 `BLOCKED`，在任务单中记录原因和解除条件。
 
 ## 当前任务
 
-暂无进行中的任务。
+| 编号 | 任务 | 状态 | 目标版本 | 优先级 | 负责人 | 功能分支 | 任务单 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CPU-004 | CPU 顶层集成和短程序验收 | COMMIT | v0.1.0 | P0 | Git 提交对话 | `feat/user205/cpu-top` | [CPU-004_cpu_top.md](CPU-004_cpu_top.md) |
 
 ## 后续任务
 
-| 编号 | 任务 | 状态 | 目标版本 | 优先级 | 依赖 |
-| --- | --- | --- | --- | --- | --- |
-| CPU-004 | CPU 顶层集成和短程序验收 | TODO | v0.1.0 | P0 | CPU-001、CPU-002、CPU-003 |
+CPU-004 集成后，按项目管理手册汇总 `v0.1.0` 整核验收结果和未覆盖项。发布另行授权。
 
 ## 分步文档
 
@@ -20,6 +20,7 @@
 2. [DV-001 公共 Base TB 接入与回归](../doc/interface/20261228_tb_base.md)
 3. [CPU-002 寄存器堆接口与读写时序规格](../doc/specification/20261228_regfile.md)
 4. [CPU-003 译码器、ALU 与寄存器写回规格](../doc/specification/20261229_decoder_alu.md)
+5. [CPU-004 单周期顶层接线与整核验收](../doc/architecture/20261229_cpu_top.md)
 
 ## 已完成任务
 

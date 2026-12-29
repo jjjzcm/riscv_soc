@@ -2,6 +2,14 @@
 
 ## 未发布
 
+### 2026-12-29 · CPU-004 单周期整核集成与 v0.1.0 功能验收
+
+- [CPU-004](tasks/CPU-004_cpu_top.md) 实现提交 `8dc2dbb7521472e751ecc06b7af66cd71ce69716` 将 PC、ITCM、Decoder、RegFile 和 ALU 接入[单周期顶层](doc/architecture/20261229_cpu_top.md)。测试平台预装[五字程序](software/CPU-004_smoke.hex)后，CPU 自主取指、运算和写回。原有模块接口未变。
+- **整核结果**　`bash verification/regression/run_cpu_004.sh` 五组检查通过，仿真在 225 ns 结束。连续五拍执行 ADDI、ADDI、ADD、SUB、ADDI，恰好写回四次，x0 至 x4 依次为 0、10、3、13、7。同步复位重启、负立即数、回绕、不支持编码和越界禁写均通过，满足本里程碑的三指令仿真目标。
+- **历史回归**　在工程根目录用 `bash` 依次执行 `verification/regression/` 下的 `run_cpu_003.sh`、`run_cpu_002.sh`、`run_dv_001.sh` 和 `run_cpu_001.sh`。五个入口的 `bash -n`、Verilator `-Wall` lint 和回归均通过，脚本均返回 0。DV-001 的 25 ns 超时子进程按预期返回 1。
+- **复测环境**　暂存区独立副本的 19 个输入文件与架构审查清单的 SHA-256 一致。使用 Verilator 5.049 devel（`e2e1bfe`）、G++ 13.3.1、GNU Make 4.2.1 和确定性向量。逐拍记录与架构复测一致，日志保存在 `build/CPU-004/git-check-Q4EX2b/`。隔离反例中，错误镜像、截断镜像和缺失编译器分别返回 1、1、2，均无成功标志。
+- **遗留与范围**　无非预期失败或环境阻塞。架构审查记录一项非阻塞 P2，寄存器失配时[整核测试平台](verification/tb/tb_cpu_top.sv#L84)可能将当前指令与下一 PC 一起打印，判错仍有效。未验证硬件装载、上板运行或综合。流水线、跳转、访存和异常处理不在本轮范围内。
+
 ### 2026-12-29 · CPU-003 译码器与 ALU
 
 - [CPU-003](tasks/CPU-003_decoder_alu.md) 实现提交 `917dfac` 新增[组合译码器与 32 位加减单元](doc/specification/20261229_decoder_alu.md)，支持 ADD、SUB、ADDI，架构审查通过（D2 / V2）。测试平台连接现有寄存器堆，负责选择第二操作数和控制实际写回。
