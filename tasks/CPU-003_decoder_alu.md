@@ -94,4 +94,4 @@ bash verification/regression/run_cpu_001.sh
 - 实现提交　`917dfac30b3ac384780c21a56ff980def48ea64f`，包含译码器、ALU、写回自检平台和回归脚本。
 - 集成复测　从暂存区导出的 15 个输入文件与架构审查清单的 SHA-256 一致。四个入口的脚本语法、lint 和回归均通过，通过行与架构复测记录一致。日志见 `build/CPU-003/git-check-Mf8EOU/` 下的 `cpu_003.log`、`cpu_002.log`、`dv_001.log` 和 `cpu_001.log`。
 - 集成　2026-12-29 17:20（上海时间）确认本地 `dev` 已从 `966ce9a` 快进至包含[变更记录](../CHANGE_LOG.md)的 `3dbafde`，任务转为 `DONE`。
-- 推送　尚未推送，等待用户确认更新 `origin/dev`。
+- 推送　2026-12-29 17:22（上海时间）已将 `origin/dev` 从 `966ce9a` 快进至 `8995abd`，共 4 个提交。重新获取并核对远端分支，确认与本地 `dev` 一致。
