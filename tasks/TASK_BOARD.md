@@ -1,18 +1,19 @@
 # RISC-V CPU 任务看板
 
-更新时间　2026-12-29 10:07（Asia/Shanghai，UTC+08:00）
+更新时间　2026-12-29 17:03（Asia/Shanghai，UTC+08:00）
 
 任务状态按 `TODO → READY → BRANCH → DOING → REVIEW → COMMIT → DONE` 推进。遇到阻塞使用 `BLOCKED`，在任务单中记录原因和解除条件。
 
 ## 当前任务
 
-暂无进行中的任务。
+| 编号 | 任务 | 状态 | 目标版本 | 优先级 | 负责人 | 功能分支 | 任务单 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CPU-003 | Decoder 与 ALU 支持 ADD、SUB、ADDI | COMMIT | v0.1.0 | P0 | Git 提交对话 | `feat/user205/decoder-alu` | [CPU-003_decoder_alu.md](CPU-003_decoder_alu.md) |
 
 ## 后续任务
 
 | 编号 | 任务 | 状态 | 目标版本 | 优先级 | 依赖 |
 | --- | --- | --- | --- | --- | --- |
-| CPU-003 | Decoder 与 ALU 支持 ADD、SUB、ADDI | TODO | v0.1.0 | P0 | CPU-002 |
 | CPU-004 | CPU 顶层集成和短程序验收 | TODO | v0.1.0 | P0 | CPU-001、CPU-002、CPU-003 |
 
 ## 分步文档
@@ -20,6 +21,7 @@
 1. [CPU-001 顺序取指、地址边界与首拍时序](../doc/architecture/20261228_pc_itcm.md)
 2. [DV-001 公共 Base TB 接入与回归](../doc/interface/20261228_tb_base.md)
 3. [CPU-002 寄存器堆接口与读写时序规格](../doc/specification/20261228_regfile.md)
+4. [CPU-003 译码器、ALU 与寄存器写回规格](../doc/specification/20261229_decoder_alu.md)
 
 ## 已完成任务
 

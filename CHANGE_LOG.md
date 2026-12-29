@@ -2,6 +2,14 @@
 
 ## 未发布
 
+### 2026-12-29 · CPU-003 译码器与 ALU
+
+- [CPU-003](tasks/CPU-003_decoder_alu.md) 实现提交 `917dfac` 新增[组合译码器与 32 位加减单元](doc/specification/20261229_decoder_alu.md)，支持 ADD、SUB、ADDI，架构审查通过（D2 / V2）。测试平台连接现有寄存器堆，负责选择第二操作数和控制实际写回。
+- 从暂存区导出独立副本，15 个输入文件与架构审查清单的 SHA-256 一致。使用 Verilator 5.049 devel、G++ 13.3.1、GNU Make 4.2.1 和确定性向量。下列四个入口的 `bash -n`、`-Wall` lint 和回归均通过，脚本退出码均为 0。
+- `bash verification/regression/run_cpu_003.sh` 五组检查通过。连续五条指令后，x0 至 x4 依次为 0、10、3、13、7。其余检查覆盖立即数符号扩展、32 位回绕、减法顺序、不支持编码及无效取指、x0 和复位期间的写保护。
+- `bash verification/regression/run_cpu_002.sh`、`bash verification/regression/run_dv_001.sh`、`bash verification/regression/run_cpu_001.sh` 历史回归通过。DV-001 的 25 ns 超时反例按预期返回 1。复测日志见 `build/CPU-003/git-check-Mf8EOU/`。
+- 无非预期失败或环境阻塞。本次未运行整核仿真或综合。CPU-004 将接入 PC 和 ITCM，在正式顶层用实际取指有效位验证越界时禁止写回。
+
 ### 2026-12-29 · CPU-002 两读一写整数寄存器堆
 
 - [CPU-002](tasks/CPU-002_regfile.md) 实现提交 `d437c34` 新增 [RV32 寄存器堆](doc/specification/20261228_regfile.md)、独立自检平台和回归入口，架构审查通过（D2 / V2）。两个端口独立组合读，写端口在上升沿更新。x0 恒零，低有效同步复位优先于写入，同址读写无旁路。
