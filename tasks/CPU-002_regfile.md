@@ -4,7 +4,7 @@
 
 ## 任务元数据
 
-- 状态　`COMMIT`
+- 状态　`DONE`
 - 目标版本　`v0.1.0`
 - 优先级　`P0`
 - 负责人　RTL 编写对话
@@ -77,4 +77,7 @@ bash verification/regression/run_cpu_001.sh
 ## Git 记录
 
 - 分支　`feat/user205/regfile`（基于 `origin/dev` 的 `430777a`）
-- 提交、推送和变更记录　待填写
+- 实现提交　`d437c341e0fd25de77b5600baf809570c2f318a0`，包含寄存器堆、独立自检平台和回归脚本。
+- 集成复测　从暂存区导出的 11 个输入文件与架构审查清单的 SHA-256 一致。三组脚本语法、lint 和回归均通过，所有通过行与架构复测结果一致。日志见 `build/CPU-002/git-check-M9fytt/` 下的 `cpu_002.log`、`dv_001.log` 和 `cpu_001.log`。
+- 集成　2026-12-29 10:07（上海时间）确认本地 `dev` 已从 `430777a` 快进至包含[变更记录](../CHANGE_LOG.md)的 `88806dd`，任务转为 `DONE`。
+- 推送　尚未推送，等待用户确认更新 `origin/dev`。
