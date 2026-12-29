@@ -2,6 +2,14 @@
 
 ## 未发布
 
+### 2026-12-29 · CPU-002 两读一写整数寄存器堆
+
+- [CPU-002](tasks/CPU-002_regfile.md) 实现提交 `d437c34` 新增 [RV32 寄存器堆](doc/specification/20261228_regfile.md)、独立自检平台和回归入口，架构审查通过（D2 / V2）。两个端口独立组合读，写端口在上升沿更新。x0 恒零，低有效同步复位优先于写入，同址读写无旁路。
+- 在暂存区导出的独立副本中核对 11 个输入文件，SHA-256 均与架构审查清单一致。使用 Verilator 5.049 devel、G++ 13.3.1、GNU Make 4.2.1 和确定性向量。三个入口的 `bash -n`、`-Wall` lint 和回归均通过，脚本退出码均为 0。
+- `bash verification/regression/run_cpu_002.sh` 的四组检查覆盖 1024 种双读地址组合、x0 写保护与禁写、同址连续写入的旧值和新值、同步复位与并发写入。`PASS CPU-002` 仅出现一次。
+- `bash verification/regression/run_dv_001.sh` 的 25 ns 超时反例按预期返回 1。`bash verification/regression/run_cpu_001.sh` 的五组取指检查通过。三份日志见 `build/CPU-002/git-check-M9fytt/` 下的 `cpu_002.log`、`dv_001.log` 和 `cpu_001.log`。
+- 无非预期失败或环境阻塞。本次限于模块验证，未运行整核联调、流水线前递或综合。CPU-004 联调时需检查无效指令不会使能写端口。
+
 ### 2026-12-29 · DV-001 公共测试平台与取指回归迁移
 
 - [DV-001](tasks/DV-001_tb_base.md) 实现提交 `7ca856f` 在 `feat/user205/tb-base` 上新增[公共 Base TB](doc/interface/20261228_tb_base.md)，统一时钟、周期等待、超时和结束报告。CPU-001 沿用原回归入口和五组检查。生产 RTL 与指令镜像保持不变。
